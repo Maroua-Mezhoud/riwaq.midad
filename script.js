@@ -261,7 +261,7 @@ var EN = {
   rule_hah:"Hah connects to the letter after it, and the letter before it joins to it if that letter connects forward. The six letters (ا د ذ ر ز و) never connect to what follows them.",
   l_alif_s_p:"A practice sheet for writing the letter on its own, with the stroke direction and rows to trace.",
   pen_c_t:"Get to know the pen",
-  pen_c_p:"An introductory lesson before the letters: the parts of the calligraphy pen and their names.",
+  pen_c_p:"An introductory lesson before the letters: the parts of the calligraphy pen and their names, and how to sharpen it.",
   pen_n:"The pen",
   pen_e:"Learn Arabic calligraphy",
   pen_h:"Get to know <span class=\"ruq\">the pen</span>",
@@ -271,6 +271,43 @@ var EN = {
   pen_d1:"The upper corner of the slanted tip.",
   pen_d2:"A slanted cut at the tip of the pen; its width sets the thickness of the line.",
   pen_d3:"The lower corner of the slanted tip.",
+  ds_basm:"In the name of God, the Most Gracious, the Most Merciful",
+  ds_intro:"In the last session we learned how to hold the pen and its parts: the outer tip, the inner tip, and the cut. Today we moved on to a new step in learning Arabic calligraphy: the dot, and practicing the angle of the pen.",
+  ds_h1:"First: practicing the 45° angle",
+  ds_a1:"We started by practicing placing the nib at a 45° angle. The aim of this exercise is to train the hand to control the angle of the pen, and to gain the ability to guide it and steady its movement.",
+  ds_a2:"This practice helps the student feel the nib and control it, and understand how changing its angle changes the mark it leaves on the paper.",
+  ds_a3:"The point of this exercise is not to stay at this angle in every kind of writing, but to learn to control the angles of the pen instead of letting it move at random.",
+  ds_vcap:"A short clip: the nib at a 45° angle",
+  ds_h2:"Second: writing the dot and its formations",
+  ds_b1:"Next we practiced writing the single dot, then forming groups of dots.",
+  ds_q1:"What is the dot?",
+  ds_b2:"In Arabic calligraphy the dot is a geometric shape resembling a rhombus (a tilted square). All its sides are equal, and the length of each side equals the width of the nib we write with.",
+  ds_b3:"This makes the dot a basic unit of measure by which the proportions and dimensions of the letters are set.",
+  ds_b4:"Then we practiced forming groups of dots in the following order:",
+  ds_o1:"Writing one dot.",
+  ds_o2:"Writing two consecutive dots: we write the first, then the second to its right, placing the inner tip at the start of the second dot on the spot where the outer tip ended the first dot, so the two dots touch at the corner without overlapping.",
+  ds_o3:"Writing two consecutive dots, but this time the second is written to the left of the first.",
+  ds_o4:"Adding a third dot above the two dots.",
+  ds_o5:"Adding a third dot below the two dots.",
+  ds_o6:"Forming four dots.",
+  ds_b5:"As shown in the picture.",
+  ds_img_alt:"The dot exercise: six numbered formations, 1 to 6, beside the reed pen",
+  ds_b6:"Through these exercises we learn to control the shape of the dot and keep it consistent when it is repeated and grouped.",
+  ds_h3:"Why do we practice the dot?",
+  ds_c1:"The dot may look like a simple exercise at first, but it is one of the most important foundations of learning Arabic calligraphy. It is a unit of measure on which the proportions and dimensions of letters are built, and through it we learn to judge distances and the balance between the parts of the writing.",
+  ds_c2:"Mastering the basic shapes comes before mastering the letters, and whoever cannot control the dot will find it hard to control the proportions of the letters measured by it.",
+  ds_c3:"Always remember that the beauty of calligraphy does not begin with writing words and phrases, but with mastering its simplest units.",
+  ds_h4:"Now, to practice",
+  ds_d1:"You are asked to repeat all the shapes we covered in the lesson, taking care of the following:",
+  ds_l1:"Controlling the angle of the pen and guiding it.",
+  ds_l2:"Keeping the dots regular and consistent in shape.",
+  ds_l3:"Keeping the spaces between the dots even.",
+  ds_l4:"Repeating the practice until the shape is well made.",
+  ds_d2:"Send me photos of your exercises in the “Exercises and practice” topic, so I can follow your work, correct it, and give you the notes and guidance you need to improve.",
+  ds_d3:"May God grant you success, open the way for you, and bless your time and effort.",
+  bv_h:"Explaining the single <span class=\"ruq\">Baa</span>", bv_p:"A video explanation of the single letter Baa from my teacher Bouzid Ben Obaida. The video is password-protected.",
+  sh_h:"Sharpening the <span class=\"ruq\">pen</span>", sh_p:"A video lesson from my teacher Bouzid Ben Obaida on how to sharpen the calligraphy pen. The video is password-protected.",
+  sh_lbl:"Enter the password to watch the video", sh_btn:"Watch the video", sh_ask:"Don't have the password?", sh_ask_a:"Contact me",
   core_b:"A fundamental",
   grip_c_t:"Holding the pen", grip_c_p:"A fundamental: how to hold the calligraphy pen before you write a single letter.",
   grip_n:"Pen grip", grip_e:"Learn Arabic calligraphy",
@@ -474,6 +511,7 @@ function buildContact(){
 
   /* حفظ النص العربي الأصلي */
   nodes.forEach(function(el){ AR[el.dataset.i18n] = el.innerHTML; });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function(el){ AR[el.dataset.i18nAlt] = el.tagName === 'VIDEO' ? el.getAttribute('aria-label') : el.alt; });
   AR.title = document.title;
   AR.desc = metaDesc.getAttribute('content');
 
@@ -494,6 +532,7 @@ function buildContact(){
     langBtn.setAttribute('title', ARIA[l].lang);
     themeBtn.setAttribute('aria-label', ARIA[l].theme);
     menuBtn.setAttribute('aria-label', ARIA[l].menu);
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){ var v = dict[el.dataset.i18nAlt]; if(v !== undefined){ if(el.tagName === 'VIDEO') el.setAttribute('aria-label', v); else el.alt = v; } });
     buildWorks(false);
     buildLearn();
     buildContact(); buildFab();
@@ -1074,4 +1113,85 @@ document.getElementById('skip').addEventListener('click', function(e){
       if(cv){ cv.style.display = 'none'; }
     });
   }
+})();
+
+/* ---------- فيديو الدروس المقفل بكلمة سر ----------
+   رابط الفيديو مشفّر (AES-GCM) داخل data-vlock ولا يظهر إلا بعد إدخال الكلمة الصحيحة.
+   لتوليد النص المشفّر: node tools/encrypt-video.mjs "<رابط يوتيوب>" "<كلمة السر>" */
+(function(){
+  var ITER = 200000;                      /* يطابق tools/encrypt-video.mjs */
+  var KEY = 'midad-vk';                   /* تُحفظ الكلمة لهذه الجلسة فقط */
+  var MSG = {
+    ar:{ wrong:'كلمة السر غير صحيحة.', fail:'تعذّر فتح الفيديو. حدّث الصفحة وحاول مرة أخرى.', title:'درس مصوّر' },
+    en:{ wrong:'Wrong password.', fail:'Could not open the video. Refresh the page and try again.', title:'Video lesson' }
+  };
+  function bytes(s){ var b = atob(s), a = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function decrypt(blob, pw){
+    var p = blob.split('.');
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey'])
+      .then(function(k){ return crypto.subtle.deriveKey({ name:'PBKDF2', salt:bytes(p[0]), iterations:ITER, hash:'SHA-256' }, k, { name:'AES-GCM', length:256 }, false, ['decrypt']); })
+      .then(function(key){ return crypto.subtle.decrypt({ name:'AES-GCM', iv:bytes(p[1]) }, key, bytes(p[2])); })
+      .then(function(buf){ return new TextDecoder().decode(buf); });
+  }
+  function show(box, id){
+    if(!/^[A-Za-z0-9_-]{11}$/.test(id)) return false;
+    var f = document.createElement('div'); f.className = 'vlock-frame';
+    var ifr = document.createElement('iframe');
+    ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0&modestbranding=1&playsinline=1';
+    ifr.title = MSG[LANG].title;
+    ifr.loading = 'lazy';
+    ifr.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    ifr.allowFullscreen = true;
+    ifr.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.appendChild(ifr);
+    box.innerHTML = ''; box.appendChild(f); box.classList.add('open');
+    return true;
+  }
+  function init(box){
+    var blob = box.getAttribute('data-vlock');
+    var form = box.querySelector('form'); if(!form || !blob) return;
+    var input = form.querySelector('input'), err = form.querySelector('.vlock-err'), btn = form.querySelector('button');
+    var secure = window.crypto && crypto.subtle;
+    function open(pw, silent){
+      if(!secure){ if(!silent) err.textContent = MSG[LANG].fail; return Promise.resolve(false); }
+      return decrypt(blob, pw).then(function(id){
+        if(!show(box, id)){ if(!silent) err.textContent = MSG[LANG].fail; return false; }
+        try{ sessionStorage.setItem(KEY, pw); }catch(e){}
+        return true;
+      }, function(){ if(!silent) err.textContent = MSG[LANG].wrong; return false; });
+    }
+    form.addEventListener('submit', function(e){
+      e.preventDefault(); err.textContent = '';
+      var pw = input.value; if(!pw) return;
+      btn.disabled = true;
+      open(pw, false).then(function(ok){ btn.disabled = false; if(!ok){ input.select(); } });
+    });
+    /* إن أدخل الزائر الكلمة من قبل في هذه الجلسة، يُفتح الفيديو دون سؤال */
+    var saved = null; try{ saved = sessionStorage.getItem(KEY); }catch(e){}
+    if(saved) open(saved, true);
+  }
+  document.querySelectorAll('[data-vlock]').forEach(init);
+
+  /* عند مغادرة صفحة الدرس يتوقف الفيديو (الصفحات تُخفى ولا تُغلق) */
+  window.addEventListener('hashchange', function(){
+    document.querySelectorAll('.vlock.open iframe').forEach(function(f){
+      var pg = f.closest('.page');
+      if(pg && !pg.classList.contains('active')){ var u = f.src; f.src = 'about:blank'; f.src = u; }
+    });
+  });
+})();
+
+/* ---------- مقاطع قصيرة تتكرر (بديل GIF) ---------- */
+(function(){
+  var vids = document.querySelectorAll('video.ls-loop'); if(!vids.length) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vids.forEach(function(v){
+    if(calm){ v.removeAttribute('autoplay'); v.pause(); v.controls = true; return; }
+    v.addEventListener('click', function(){ if(v.paused) v.play(); else v.pause(); }); /* لمسة لإيقافه أو تشغيله */
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ var p = v.play(); if(p && p.catch) p.catch(function(){}); } else v.pause(); });
+      }, { threshold: .25 }).observe(v);
+    }
+  });
 })();

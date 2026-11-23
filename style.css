@@ -1075,3 +1075,39 @@ html{scrollbar-color:var(--gold) var(--bg)}
 .print-note svg{flex:none;width:28px;height:28px;fill:none;stroke:var(--gold-strong);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .print-note p{margin:0;color:var(--ink-soft);line-height:1.8}.print-note strong{color:var(--gold-strong)}
 .pdf-actions.pdf-next{margin-top:40px}
+
+/* ------- بري القلم: فيديو مقفل بكلمة سر ------- */
+.sharpen{max-width:760px;margin:56px auto 0;text-align:center}
+.sharpen h3{font-size:1.7rem}
+.sharpen>p{color:var(--ink-soft);max-width:560px;margin:6px auto 22px}
+.vlock{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
+.vlock-form{display:flex;flex-direction:column;align-items:center;gap:10px;padding:32px 20px 24px}
+.vlock-ico svg{display:block;width:40px;height:40px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vlock-lbl{font-family:var(--font-head);font-size:1.15rem}
+.vlock-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
+.vlock input{flex:1 1 150px;max-width:220px;min-width:0;height:50px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1.1rem;text-align:center;direction:ltr}
+.vlock input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vlock .btn[disabled]{opacity:.6;cursor:progress}
+.vlock-err{min-height:1.7em;margin:0;color:#b3402e;font-size:.98rem}
+:root[data-theme="dark"] .vlock-err{color:#e8947f}
+.vlock-ask{margin:0;color:var(--ink-soft);font-size:.95rem}
+.vlock.open{padding:0;background:#000}
+.vlock-frame{aspect-ratio:16/9;width:100%}
+.vlock-frame iframe{display:block;width:100%;height:100%;border:0}
+
+/* ------- درس النقطة (نص الحصة) ------- */
+.lesson{max-width:760px;margin:52px auto 0}
+.lesson p{margin:0 0 14px;color:var(--ink-soft)}
+.lesson h3{font-size:1.55rem;color:var(--gold-strong);margin:38px 0 8px}
+.lesson h4{font-size:1.2rem;margin:22px 0 4px}
+.lesson .ls-basm{text-align:center;color:var(--gold);font-family:var(--font-head);font-size:1.25rem;margin-bottom:18px}
+.lesson ol,.lesson ul{margin:0 0 16px;padding-inline-start:1.7em;color:var(--ink-soft)}
+.lesson ol{list-style:decimal}
+.lesson ul{list-style:disc}
+.lesson li{margin-bottom:8px;padding-inline-start:4px}
+.lesson li::marker{color:var(--gold);font-weight:700}
+.ls-media{margin:20px 0 22px}
+.ls-media video,.ls-media img{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow);background:#000}
+.ls-sheet img{background:var(--surface)}
+.ls-media figcaption{margin-top:8px;text-align:center;color:var(--ink-soft);font-size:.95rem}
+.ls-loop{cursor:pointer}
