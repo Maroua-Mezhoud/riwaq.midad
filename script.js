@@ -47,6 +47,12 @@ var THULUTH = { ar:"الثلث", en:"Thuluth" };
 var WORKS = [
   {
     cat:"calligraphy",
+    title:{ ar:"ثبات القلب والقدم", en:"Steadfastness of heart and step" },
+    script: DIWANI,
+    img:"assets/works/lawha-5.webp"
+  },
+  {
+    cat:"calligraphy",
     title:{ ar:"وظني فيك يا ربي جميل", en:"“My hope in You, my Lord, is beautiful”" },
     script: DIWANI,
     size:"A5",
