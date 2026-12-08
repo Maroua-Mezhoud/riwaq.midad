@@ -44,11 +44,14 @@ var GROUPS = {
 var DIWANI = { ar:"الديواني", en:"Diwani" };
 var THULUTH = { ar:"الثلث", en:"Thuluth" };
 
+/* لتحميل اللوحة بجودة أعلى من الصورة المعروضة: ضع الملف الأصلي في assets/works/hq/ وأضف للعمل الحقل
+   hq:"assets/works/hq/lawha-1.jpg"   (إن لم يوجد الحقل يُحمَّل الملف المعروض نفسه) */
 var WORKS = [
   {
     cat:"calligraphy",
-    title:{ ar:"ثبات القلب والقدم", en:"Steadfastness of heart and step" },
+    title:{ ar:"لَا تَجْعَـلُوا حَمَاسَةَ النَّفْسِ لَحْظَةً، اِسْأَلُوا اللهَ ثَبَـاتَ القَلْبِ وَالقَدَمِ", en:"Steadfastness of heart and step" },
     script: DIWANI,
+    wide:true,   /* لوحة عريضة: تحتل الصف كاملًا */
     img:"assets/works/lawha-5.webp"
   },
   {
@@ -57,6 +60,13 @@ var WORKS = [
     script: DIWANI,
     size:"A5",
     img:"assets/works/lawha-4.webp"
+  },
+  {
+    cat:"calligraphy",
+    title:{ ar:"خديجة", en:"Khadija" },
+    script: THULUTH,
+    size:"A5",
+    img:"assets/works/lawha-3.webp"
   },
   {
     cat:"calligraphy",
@@ -70,13 +80,6 @@ var WORKS = [
     title:{ ar:"وأما بنعمة ربك فحدّث", en:"“And as for the favor of your Lord, proclaim it”" },
     script: DIWANI,
     img:"assets/works/lawha-2.webp"
-  },
-  {
-    cat:"calligraphy",
-    title:{ ar:"خديجة", en:"Khadija" },
-    script: THULUTH,
-    size:"A5",
-    img:"assets/works/lawha-3.webp"
   },
   {
     cat:"web",
@@ -110,7 +113,7 @@ var UI = {
     catPlural:{ calligraphy:"خط عربي", design:"تصميم", web:"مواقع" },
     visit:"زيارة الموقع",
     scriptLabel:"نوع الخط: ", sizeLabel:"المقاس: ", cm:"سم", fSize:"المقاس", fScript:"نوع الخط", empty:"لا توجد لوحات بهذه المواصفات حاليًا.", reset:"إزالة التصفية",
-    wa:"واتساب", ig:"إنستغرام", mail:"البريد", msgHi:"مرحبًا، أعجبتني أعمالك وأودّ التواصل معك", lbClose:"إغلاق", lbPrev:"السابق", lbNext:"التالي", waFab:"تواصل عبر واتساب",
+    wa:"واتساب", ig:"إنستغرام", mail:"البريد", msgHi:"مرحبًا، أعجبتني أعمالك وأودّ التواصل معك", lbClose:"إغلاق", dl:"تحميل", lbPrev:"السابق", lbNext:"التالي", waFab:"تواصل عبر واتساب",
     soon:"قريبًا", on:"متصلان", off:"منفصلان", lt:"الحرف", lthen:"ثم"
   },
   en: {
@@ -119,7 +122,7 @@ var UI = {
     catPlural:{ calligraphy:"Calligraphy", design:"Design", web:"Websites" },
     visit:"Visit website",
     scriptLabel:"Script: ", sizeLabel:"Size: ", cm:"cm", fSize:"Size", fScript:"Script", empty:"No paintings match these filters right now.", reset:"Clear filters",
-    wa:"WhatsApp", ig:"Instagram", mail:"Email", msgHi:"Hello, I like your work and would like to get in touch", lbClose:"Close", lbPrev:"Previous", lbNext:"Next", waFab:"Chat on WhatsApp",
+    wa:"WhatsApp", ig:"Instagram", mail:"Email", msgHi:"Hello, I like your work and would like to get in touch", lbClose:"Close", dl:"Download", lbPrev:"Previous", lbNext:"Next", waFab:"Chat on WhatsApp",
     soon:"Soon", on:"Connected", off:"Separate", lt:"letter", lthen:"then"
   }
 };
@@ -191,6 +194,29 @@ var EN = {
   c_p:"For collaboration or questions about the work, you can reach me through the channels below.",
   loc:"Bordj Bou Arréridj, Algeria",
   n_learn:"Learn calligraphy",
+  n_online:"Online lessons", on_e:"Online lessons", on_soon:"<span class=\"sw\">Stay</span> <span class=\"sw\">tuned</span>",
+  n_privacy:"Privacy & copyright",
+  pv_e:"Privacy & copyright",
+  pv_h2:"<span class=\"ruq\">Privacy</span> and copyright policy",
+  pv_date:"Last updated: December 2026",
+  pv1_t:"Your privacy",
+  pv1_p:"Riwaq Midad is an educational and artistic website. It does not ask you to create an account or enter personal data, and it uses no analytics, tracking or ads.",
+  pv2_t:"What is stored on your device",
+  pv2_p:"The site keeps in your browser your language and light/dark choice, the unlock word of some videos until you close the tab, and a copy of its pages so it works on a weak connection. None of this is sent to us or to anyone else.",
+  pv3_t:"Ordering a painting",
+  pv3_p:"The “Order your painting” page prepares a message with the size, paper and frame you chose. It sends nothing automatically; you copy it and send it yourself on Instagram, where Instagram\'s own policy applies.",
+  pv4_t:"Third parties",
+  pv4_p:"The site loads its fonts from Google Fonts, and some buttons take you to Instagram, email or GitHub, each with its own privacy policy.",
+  pv5_t:"Copyright",
+  pv5_p:"All content on this site, including calligraphy paintings, practice sheets, lessons, videos, texts, the logo and the design, is produced by Riwaq Midad. All rights reserved.",
+  pv6_t:"What is allowed",
+  pv6_p:"You may download and print the practice sheets for your own learning, and share the site link with anyone.",
+  pv7_t:"What is not allowed",
+  pv7_p:"Without prior written permission, you may not copy any content or part of it, republish, sell or modify it, credit it to anyone else, record or re-upload the videos, or use it commercially. Doing so infringes copyright.",
+  pv8_t:"Content protection",
+  pv8_p:"We added technical measures that make copying text and saving images harder. Getting around them does not remove these rights or make the use permitted.",
+  pv9_t:"Permission or questions",
+  pv9_p:"To ask for permission or to report copying of Riwaq Midad content, write to <a href=\"mailto:riwaq.midad@gmail.com\">riwaq.midad@gmail.com</a> or on Instagram <a href=\"https://www.instagram.com/riwaq.midad/\" target=\"_blank\" rel=\"noopener\" dir=\"ltr\">@riwaq.midad</a>.",
   ab_btn:"About Riwaq Midad",
   lr_eyebrow:"Learn Arabic calligraphy",
   lr_h2:"Choose a <span class=\"ruq\">letter</span> to begin",
@@ -198,10 +224,10 @@ var EN = {
   hub_h2:"Begin your <span class=\"ruq\">journey</span> in calligraphy", hub_p:"Three steps in order: get to know the pen, then learn how to hold it, then move on to the letters.",
   print_note:"<strong>Before you print:</strong> print the sheet on coated (couché) paper of about 90 g/m²; it keeps the ink from bleeding and gives the stroke a crisp, smooth finish while you practise.",
   lt_c_t:"Learn the letters", lt_c_p:"After the pen and the basics: choose a letter to start learning.", lt_n:"Learn the letters",
-  sc_h2:"Choose a <span class=\"ruq\">script</span> to begin", sc_p:"We start with Naskh; Diwani and Thuluth are coming soon.", sc_soon:"Coming soon",
+  sc_h2:"Choose a <span class=\"ruq\">script</span> to begin", sc_p:"We start with Naskh; Diwani, Thuluth, Ruq'ah and Maghribi Mabsut are coming soon.", sc_soon:"Coming soon",
   sc_naskh:"Naskh script", sc_naskh_t:"Naskh script", sc_naskh_p:"The clearest and most readable Arabic script, and the foundation of learning.",
   sc_diwani_t:"Diwani script", sc_diwani_p:"A flowing, curved script with tightly interwoven letters, developed in the Ottoman court.",
-  sc_thuluth_t:"Thuluth script", sc_thuluth_p:"The master of scripts and the most majestic, used for ornamental inscriptions in mosques and Qur'ans.",
+  sc_ruqah_t:"Ruq'ah script", sc_ruqah_p:"A simple, quick-to-write script, common in everyday handwriting and letters.", sc_maghribi_t:"Maghribi Mabsut script", sc_maghribi_p:"The best-known style of Maghribi script, with broad rounded letters, used for copying the Qur'an in the Maghreb.", sc_thuluth_t:"Thuluth script", sc_thuluth_p:"The master of scripts and the most majestic, used for ornamental inscriptions in mosques and Qur'ans.",
   pdf_dl:"Download the file (PDF)",
   pdf_open:"Open in a new tab",
   lg_on:"Connected",
@@ -427,11 +453,11 @@ function buildWorks(){
   function card(w){
     var title = w.title[LANG];
     var el = document.createElement('article');
-    el.className = 'work reveal in';
+    el.className = 'work reveal in' + (w.wide ? ' wide' : '');
     el.dataset.cat = w.cat;
     var thumb = w.logo
       ? '<div class="thumb logo"><img src="'+w.logo+'" alt="'+title+'" loading="lazy"></div>'
-      : '<div class="thumb art" tabindex="0" role="button" aria-label="'+title+'"><img src="'+w.img+'" alt="'+title+'" loading="lazy"></div>';
+      : '<div class="thumb art" tabindex="0" role="button" aria-label="'+title+'"'+(w.hq ? ' data-hq="'+w.hq+'"' : '')+'><img src="'+w.img+'" alt="'+title+'" loading="lazy"></div>';
     if(w.link){ thumb = '<a class="thumb-link" href="'+w.link+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'+thumb+'</a>'; }
 
     var specs = '';
@@ -495,6 +521,7 @@ function buildWorks(){
 /* ---------- أزرار التواصل ---------- */
 function buildContact(){
   var box = document.getElementById('contact-buttons');
+  if(!box) return;
   var ui = UI[LANG];
   var ig = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>';
   var wa = '<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.6-1.2-2-2l.8-1-1-2z"/></svg>';
@@ -531,13 +558,14 @@ function buildContact(){
       if(v !== undefined) el.innerHTML = v;
     });
     splitHero();
-    document.title = dict.title;
+    var own = document.body.dataset.page, h = own && document.querySelector('#' + own + ' h2');
+    document.title = h ? h.textContent.trim() + (l === 'en' ? ' · Riwaq Midad' : ' · رواق مداد') : dict.title;
     metaDesc.setAttribute('content', dict.desc);
     langBtn.textContent = (l === 'en') ? 'ع' : 'EN';
     langBtn.setAttribute('aria-label', ARIA[l].lang);
     langBtn.setAttribute('title', ARIA[l].lang);
     themeBtn.setAttribute('aria-label', ARIA[l].theme);
-    menuBtn.setAttribute('aria-label', ARIA[l].menu);
+    if(menuBtn) menuBtn.setAttribute('aria-label', ARIA[l].menu);
     document.querySelectorAll('[data-i18n-alt]').forEach(function(el){ var v = dict[el.dataset.i18nAlt]; if(v !== undefined){ if(el.tagName === 'VIDEO') el.setAttribute('aria-label', v); else el.alt = v; } });
     buildWorks(false);
     buildLearn();
@@ -581,6 +609,7 @@ var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)'
 /* ---------- قائمة الجوال ---------- */
 (function(){
   var btn = document.getElementById('menu-btn'), links = document.getElementById('links');
+  if(!btn || !links) return;
   btn.addEventListener('click', function(){
     var open = links.classList.toggle('open');
     btn.setAttribute('aria-expanded', open);
@@ -690,7 +719,7 @@ document.addEventListener('click', function(e){
   setTimeout(function(){ s.remove(); }, 700);
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
+var yr = document.getElementById('year'); if(yr) yr.textContent = new Date().getFullYear();
 
 
 /* ---------- المعارض والمطبوعات كصفحات مستقلة (تنقّل بالرابط #) ---------- */
@@ -701,13 +730,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
   ['wheel','touchstart','keydown'].forEach(function(ev){ window.addEventListener(ev, function(){ userMoved = true; }, { passive:true, once:true }); });
   function route(){
     var id = decodeURIComponent((location.hash || '').slice(1));
+    var own = document.body.dataset.page, hit = id && document.getElementById(id);
+    if(own && !(hit && hit.classList.contains('page'))) id = own;
     var sub = null;
     if(id.indexOf('g-') === 0){ sub = id; id = 'print'; }
     var target = null;
     pages.forEach(function(p){ var on = p.id === id; p.classList.toggle('active', on); if(on) target = p; });
     document.body.classList.toggle('in-page', !!target);
     var navId = id.indexOf('learn-') === 0 && target ? 'learn' : id;
-    navLinks.forEach(function(a){ a.classList.toggle('current', !!target && a.getAttribute('href') === '#' + navId); });
+    navLinks.forEach(function(a){ a.classList.toggle('current', !!target && a.getAttribute('href') === navId + '.html'); });
     var el = sub ? document.getElementById(sub) : (!target && id && id !== 'top' ? document.getElementById(id) : null);
     if(el){ el.scrollIntoView({ behavior: first ? 'auto' : 'smooth', block:'start' }); }
     else { window.scrollTo({ top:0, behavior:'instant' }); }
@@ -734,14 +765,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
   var endY = 0, navH = 68;
 
   function pageTop(el){ var t = 0; while(el){ t += el.offsetTop; el = el.offsetParent; } return t; }   /* لا تتأثر بالتحويلات */
-  function measure(){ navH = nav.offsetHeight; endY = Math.max(120, pageTop(logo) + logo.offsetHeight * .8 - navH); }
+  function measure(){ navH = nav.offsetHeight; if(logo) endY = Math.max(120, pageTop(logo) + logo.offsetHeight * .8 - navH); }
 
   function update(){
     var inPage = document.body.classList.contains('in-page');
     var y = window.scrollY;
     var p = inPage ? 1 : Math.min(1, Math.max(0, y / endY));
     /* الشعار الكبير يصغر ويخفت، والصغير يظهر في الشريط */
-    if(!REDUCED) logo.style.setProperty('--sp', inPage ? 0 : p.toFixed(3));
+    if(!REDUCED && logo) logo.style.setProperty('--sp', inPage ? 0 : p.toFixed(3));
     var bp = Math.min(1, Math.max(0, (p - .62) / .38));
     nav.style.setProperty('--bp', bp.toFixed(3));
     nav.classList.toggle('brand-off', bp < .5);
@@ -832,14 +863,15 @@ document.getElementById('skip').addEventListener('click', function(e){
   var lb = document.createElement('div');
   lb.className = 'lb'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true');
   lb.innerHTML = '<button class="lb-x" type="button"></button><button class="lb-nav lb-prev" type="button"></button><button class="lb-nav lb-next" type="button"></button>' +
+                 '<a class="lb-dl" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10.5l5 5 5-5M5 20h14"/></svg><span></span></a>' +
                  '<div class="lb-stage"><img alt=""></div><div class="lb-cap"><strong></strong><span></span></div>';
   document.body.appendChild(lb);
   var stage = lb.querySelector('.lb-stage'), img = stage.querySelector('img'), cap = lb.querySelector('.lb-cap');
-  var bx = lb.querySelector('.lb-x'), bp = lb.querySelector('.lb-prev'), bn = lb.querySelector('.lb-next');
+  var bx = lb.querySelector('.lb-x'), bp = lb.querySelector('.lb-prev'), bn = lb.querySelector('.lb-next'), dl = lb.querySelector('.lb-dl');
   var items = [], idx = 0, opener = null, isOpen = false;
 
   function rtl(){ return document.documentElement.dir === 'rtl'; }
-  function labels(){ var ui = UI[LANG]; bx.setAttribute('aria-label', ui.lbClose); bp.setAttribute('aria-label', ui.lbPrev); bn.setAttribute('aria-label', ui.lbNext); }
+  function labels(){ var ui = UI[LANG]; bx.setAttribute('aria-label', ui.lbClose); bp.setAttribute('aria-label', ui.lbPrev); bn.setAttribute('aria-label', ui.lbNext); dl.querySelector('span').textContent = ui.dl; }
   function show(i){
     idx = (i + items.length) % items.length;
     var it = items[idx];
@@ -847,13 +879,14 @@ document.getElementById('skip').addEventListener('click', function(e){
     img.src = it.src; img.alt = it.title;
     cap.firstChild.textContent = it.title; cap.lastChild.textContent = it.meta;
     lb.setAttribute('aria-label', it.title);
+    dl.href = it.hq; dl.setAttribute('download', (it.title.replace(/[\\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim() || 'lawha') + ' - midad' + ((it.hq.match(/\.[a-z0-9]+$/i) || ['.webp'])[0]));
     var many = items.length > 1; bp.hidden = bn.hidden = !many;
     if(many){ var n = new Image(); n.src = items[(idx + 1) % items.length].src; }
   }
   function open(card, from){
     items = [].slice.call(card.parentNode.querySelectorAll('.work')).map(function(w){
       var t = w.querySelector('.thumb.art img');
-      return t ? { src:t.getAttribute('src'), title:w.querySelector('h3').textContent,
+      return t ? { src:t.getAttribute('src'), hq:(w.querySelector('.thumb.art').getAttribute('data-hq') || t.getAttribute('src')), title:w.querySelector('h3').textContent,
         meta:[].slice.call(w.querySelectorAll('.specs li')).map(function(li){ return li.textContent.replace(/\s*\(.*?\)/,'').replace(/\s+/g,' ').trim(); }).join('  ·  '), el:w } : null;
     }).filter(Boolean);
     var i = 0; items.forEach(function(it, k){ if(it.el === card) i = k; });
@@ -879,10 +912,12 @@ document.getElementById('skip').addEventListener('click', function(e){
     else if(e.key === 'ArrowLeft') step(rtl() ? 1 : -1);
     else if(e.key === 'ArrowRight') step(rtl() ? -1 : 1);
     else if(e.key === 'Tab'){
-      var f = [bx, bp, bn].filter(function(b){ return !b.hidden; }), k = f.indexOf(document.activeElement);
+      var f = [bx, dl, bp, bn].filter(function(b){ return !b.hidden; }), k = f.indexOf(document.activeElement);
       e.preventDefault(); f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
     }
   });
+  /* عند فتح الصفحة مباشرة من الجهاز (file://) يمنع المتصفح خاصية التحميل، فنفتح الصورة في تبويب جديد ليحفظها الزائر */
+  dl.addEventListener('click', function(e){ if(location.protocol === 'file:'){ e.preventDefault(); window.open(dl.href, '_blank'); } });
   bx.addEventListener('click', close);
   bp.addEventListener('click', function(){ step(-1); });
   bn.addEventListener('click', function(){ step(1); });
@@ -1200,4 +1235,11 @@ document.getElementById('skip').addEventListener('click', function(e){
       }, { threshold: .25 }).observe(v);
     }
   });
+})();
+
+/* زر الرجوع في الرأس: داخل الدروس يرجع خطوة واحدة */
+(function(){
+  var top = document.getElementById('top-back'); if(!top) return;
+  function sync(){ var a = document.querySelector('.page.active .page-bar .back'); if(a) top.setAttribute('href', a.getAttribute('href')); }
+  window.addEventListener('hashchange', sync); sync();
 })();

@@ -3,9 +3,9 @@
    - الصور والخطوط: المحفوظ أولًا للسرعة.
    - ملفات PDF والمصادر الكبيرة لا تُحفظ تلقائيًا.
    عند تغيير أي ملف مهم غيّر رقم VERSION ليُنظَّف المخزن القديم. */
-var VERSION = 'midad-v19';
+var VERSION = 'midad-v29';
 var SHELL = [
-  './', 'index.html', 'install.html', 'style.css', 'script.js', 'pwa.js', 'manifest.webmanifest',
+  './', 'index.html', 'calligraphy.html', 'websites.html', 'about.html', 'learn.html', 'online.html', 'privacy.html', 'contact.html', 'order.html', 'install.html', 'style.css', 'script.js', 'protect.js', 'pwa.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png',
   'assets/favicon.png', 'assets/wordmark-light.webp', 'assets/wordmark-dark.webp',
   'assets/fonts/Amiri-Regular.woff', 'assets/fonts/Amiri-Bold.woff', 'assets/fonts/Amiri-Italic.woff'
@@ -73,6 +73,7 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return;               // خطوط جوجل وغيرها: للمتصفح
   if (/\.(pdf|af)$/i.test(url.pathname)) return;                  // ملفات كبيرة: لا تُحفظ
   if (url.pathname.indexOf('/assets/learn/source/') !== -1) return;
+  if (url.pathname.indexOf('/assets/works/hq/') !== -1) return;   // نسخ التحميل عالية الجودة: لا تُحفظ
 
   var isNav = req.mode === 'navigate';
   var isCode = isNav || /\.(html|css|js|webmanifest)$/i.test(url.pathname) || url.pathname.slice(-1) === '/';
